@@ -1,0 +1,22 @@
+﻿- Set up perl for mingw64
+pacman -S mingw64/mingw-w64-x86_64-perl
+pacman -S mingw64/mingw-w64-x86_64-nasm
+check: which perl
+/mingw64/bin/perl
+0. Download Openssl
+https://openssl.org/source/openssl-3.6.1.tar.gz
+and extract the gz file to obtain the source folder: openssl-3.6.1
+1. Compile Openssl using g++ with mingw64 (run on mingw64 terminal in openssl-3.6.1)
+- Check for sure that only one make program in your computer: 
+where make: the return should be one path to make.exe (ex:msys64\usr\bin\make.exe)
+- Config compiler:
+./Configure CC="/mingw64/bin/gcc.exe" CXX="/mingw64/bin/g++.exe" --prefix="D:/Labs_Crypto/openssl321"
+- Compile the library
+make clean -j 18
+make -j 18
+(optimal to your cpu threads)
+make test -j 18
+make install -j 18 ( -j $(nproc))
+notes:
+--prefix: location for install (copy) after compiling
+-j <number>: the number CPU threads for parallel processing
